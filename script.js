@@ -52,7 +52,8 @@
     // Update everything that depends on the current language and theme.
     function render() {
       const text = TEXT[root.lang];
-      document.title = text.title;
+      // A page can set its own title with data-title-en and data-title-ru on <html>.
+      document.title = root.getAttribute("data-title-" + root.lang) || text.title;
       themeButton.textContent = isDark() ? text.light : text.dark;
       languageButtons.forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.setLang === root.lang));

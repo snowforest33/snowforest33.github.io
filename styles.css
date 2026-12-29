@@ -66,7 +66,7 @@ a:hover, button:hover { opacity: 0.65; }
   font-size: 0.9375rem;
 }
 
-.nav { display: flex; gap: 28px; }
+.nav { display: flex; flex-wrap: wrap; column-gap: 28px; }
 
 .nav a {
   display: flex;
@@ -148,6 +148,11 @@ h2 {
   text-decoration: none;
 }
 
+/* A short list with a small label above each item. Used for experience and projects. */
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries li + li { margin-top: 32px; }
+.label { color: var(--muted); font-size: 0.875rem; }
+
 .links a {
   display: inline-flex;
   align-items: center;
@@ -161,7 +166,7 @@ h2 {
 
 /* Narrow screens: everything in one column. */
 @media (max-width: 720px) {
-  .nav { gap: 20px; }
+  .nav { column-gap: 20px; }
   .row { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .content { grid-column: 1; }
 }

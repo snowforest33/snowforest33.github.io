@@ -1,6 +1,6 @@
 # Personal website
 
-A one-page site in English and Russian with light and dark themes.
+A personal site in English and Russian with light and dark themes.
 Plain HTML, CSS and JavaScript: no frameworks and nothing to build.
 
 ## Files
@@ -8,6 +8,8 @@ Plain HTML, CSS and JavaScript: no frameworks and nothing to build.
 | File | What it holds |
 | --- | --- |
 | `index.html` | All the text and the page structure |
+| `404.html` | The "page not found" page. Its menu is a copy of the one in `index.html` |
+| `preview.png` | The picture shown when the link is shared |
 | `styles.css` | Colors, fonts, layout |
 | `script.js` | Language and theme buttons |
 | `fonts/` | The Inter font and its license |
@@ -17,6 +19,20 @@ Plain HTML, CSS and JavaScript: no frameworks and nothing to build.
 1. Open `index.html`.
 2. Find the sentence. English is marked `lang="en"`, Russian `lang="ru"`.
 3. Change both, then save.
+
+## Add a project
+
+In `index.html`, find `To add a project`. Replace the two "will appear here"
+lines with this list, then add one `<li>` for each project:
+
+```html
+<ol class="entries">
+  <li>
+    <p class="label">2026</p>
+    <p><span lang="en">Name and one sentence</span><span lang="ru">Название и одно предложение</span></p>
+  </li>
+</ol>
+```
 
 ## Add the resume
 
