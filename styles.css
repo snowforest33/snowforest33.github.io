@@ -196,11 +196,87 @@ h2, .section-name {
   html { scroll-behavior: smooth; }
 }
 
+/* Touch screens keep the hover state after a tap, so the fade is turned off there. */
+@media (hover: none) {
+  a:hover, button:hover { opacity: 1; }
+}
+
 /* Narrow screens: everything in one column. */
 @media (max-width: 720px) {
-  .nav { column-gap: 20px; }
-  .row { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
   .content { grid-column: 1; }
+}
+
+/*
+  Phones: language and theme on top, the menu below them. The menu stays at the
+  top of the screen while scrolling. "screen" keeps these rules out of print.
+*/
+@media screen and (max-width: 720px) {
+  body { display: flex; flex-direction: column; }
+
+  /* A quiet grey flash on tap instead of the browser's blue one. */
+  a, button { -webkit-tap-highlight-color: rgb(128 128 128 / 0.18); }
+
+  /* The header box is removed so the menu can stick to the top of the page. */
+  .header { display: contents; }
+
+  .controls {
+    order: -2;
+    justify-content: flex-start;
+    min-height: 56px;
+  }
+
+  .lang-button { text-align: left; padding: 0; }
+  .theme-button { min-width: 6rem; margin-left: auto; }
+
+  .nav {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    justify-content: space-between;
+    column-gap: 12px;
+    background: var(--background);
+    border-block: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+
+  .nav a { min-width: 44px; min-height: 48px; }
+  .nav a:last-child { justify-items: end; }
+
+  /* A jump from the menu lands below it. */
+  .row { scroll-margin-top: 50px; }
+
+  .hero, .section { padding: 40px 0; }
+  .hero { border: 0; }
+
+  /* The section name and its character share one line. */
+  h2, .section-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 36px;
+  }
+
+  h1 { margin-bottom: 20px; }
+  .intro { font-weight: 400; }
+
+  .button {
+    display: flex;
+    justify-content: center;
+    min-height: 52px;
+    margin-top: 32px;
+  }
+
+  /* Contact links as full-width rows. */
+  .content p ~ .links { margin-top: 20px; border-top: 1px solid var(--line); }
+  .links li { border-bottom: 1px solid var(--line); }
+  .links a { display: flex; min-height: 56px; text-decoration: none; }
+}
+
+/* Very small phones: slightly smaller menu text, so it stays on one line. */
+@media screen and (max-width: 359px) {
+  .nav { column-gap: 8px; font-size: 0.875rem; }
 }
 
 /* Printing or saving as PDF: black on white, without the menu and buttons. */
