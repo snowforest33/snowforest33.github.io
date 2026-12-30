@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rinat Kalimullin</title>
   <meta name="description" content="I am a Business Analyst and Project Manager at an outsourcing company. I have 2+ years of experience with software projects.">
+  <link rel="canonical" href="https://snowforest33.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://snowforest33.github.io/">
   <meta property="og:title" content="Rinat Kalimullin">
@@ -14,11 +15,25 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Rinat Kalimullin, Business Analyst and Project Manager">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Tells search engines who this site is about. Keep it in line with the text on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rinat Kalimullin",
+    "alternateName": "Ринат Калимуллин",
+    "url": "https://snowforest33.github.io/",
+    "jobTitle": "Business Analyst and Project Manager",
+    "worksFor": { "@type": "Organization", "name": "Vention" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Inha University in Tashkent" },
+    "sameAs": ["https://www.linkedin.com/in/rinat-kalimullin"]
+  }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="kanji.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="kanji.css?v=6">
   <!-- Loaded here on purpose: it sets the language and theme before the page is drawn. -->
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </head>
 <body>
   <!--
@@ -53,17 +68,11 @@
         <p class="intro" lang="en">I am a Business Analyst and Project Manager at an outsourcing company. I have 2+ years of experience with software projects: I work on scope and requirements, plan the work and keep the team moving. I have worked on more than 5 successful commercial projects in HealthTech, EdTech, <span class="nowrap">e-commerce</span>, AI and other areas.</p>
         <p class="intro" lang="ru">Я бизнес-аналитик и проектный менеджер в аутсорсинговой компании. У меня 2+ года опыта в IT-проектах: работаю со скоупом и требованиями, планирую работу и слежу, чтобы команда двигалась вперёд. За плечами более 5 успешных коммерческих проектов в HealthTech, EdTech, <span class="nowrap">e-commerce</span>, ИИ и других областях.</p>
 
-        <!-- RESUME BUTTON. Not available yet. See README.md to switch it on. -->
-        <div class="unavailable">
-          <button type="button" class="button" aria-disabled="true" aria-describedby="resume-note" tabindex="0">
-            <span lang="en">Download resume</span>
-            <span lang="ru">Скачать резюме</span>
-          </button>
-          <p id="resume-note" role="tooltip" class="tooltip">
-            <span lang="en">Not available yet, will be added soon.</span>
-            <span lang="ru">Пока недоступно, скоро добавлю.</span>
-          </p>
-        </div>
+        <!-- RESUME. To update it, replace resume.pdf. See README.md. -->
+        <a class="button" href="resume.pdf" download="Rinat Kalimullin resume.pdf">
+          <span lang="en">Download resume</span>
+          <span lang="ru">Скачать резюме</span>
+        </a>
       </div>
     </section>
 

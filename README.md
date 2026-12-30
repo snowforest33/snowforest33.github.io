@@ -13,6 +13,8 @@ Plain HTML, CSS and JavaScript: no frameworks and nothing to build.
 | `styles.css` | Colors, fonts, layout |
 | `kanji.css` | The Japanese character beside each section |
 | `script.js` | Language and theme buttons |
+| `resume.pdf` | The file behind "Download resume" |
+| `sitemap.xml`, `robots.txt` | For search engines |
 | `fonts/` | The Inter font and its license |
 
 ## Change some text
@@ -35,19 +37,10 @@ lines with this list, then add one `<li>` for each project:
 </ol>
 ```
 
-## Add the resume
+## Update the resume
 
-1. Put your file next to `index.html` and name it `resume.pdf`.
-   This repository is public, so leave out anything private.
-2. In `index.html`, find `RESUME BUTTON`.
-3. Replace that comment and the whole `<div class="unavailable">` block with:
-
-```html
-<a class="button" href="resume.pdf" download>
-  <span lang="en">Download resume</span>
-  <span lang="ru">Скачать резюме</span>
-</a>
-```
+Save the new file as `resume.pdf`, replacing the old one. This repository is
+public, so leave out anything private.
 
 ## After changing styles or scripts
 

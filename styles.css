@@ -169,34 +169,6 @@ h2, .section-name {
 .entries li + li { margin-top: 32px; }
 .label { color: var(--muted); font-size: 0.875rem; }
 
-/* A button that cannot be used yet, with a note on hover, focus or tap. */
-.unavailable {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.unavailable .button {
-  flex-shrink: 0;
-  margin-top: 0;
-  border: 0;
-  background: var(--line);
-  color: var(--muted);
-  cursor: not-allowed;
-}
-
-.unavailable .button:hover { opacity: 1; }
-
-.tooltip {
-  visibility: hidden;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.unavailable .button:hover + .tooltip,
-.unavailable .button:focus + .tooltip { visibility: visible; }
-
 /* The numbered list in "How I work". */
 .steps { margin: 0; padding-left: 1.25rem; }
 .steps li + li { margin-top: 12px; }
@@ -231,7 +203,22 @@ h2, .section-name {
   .content { grid-column: 1; }
 }
 
-/* Very narrow phones: no room beside the button, so the note goes below it. */
-@media (max-width: 420px) {
-  .unavailable { flex-direction: column; align-items: flex-start; gap: 8px; }
+/* Printing or saving as PDF: black on white, without the menu and buttons. */
+@media print {
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --background: #ffffff;
+  }
+
+  body { padding: 0; font-size: 11pt; }
+  .header, .button { display: none; }
+  .row { display: block; }
+  .hero { padding: 0 0 24px; }
+  .section { padding: 20px 0; }
+  .section-name { display: none; }
+  h2 { margin-bottom: 8px; }
+  h1 { font-size: 28pt; }
+  .intro { font-size: 12pt; }
+  li, p { break-inside: avoid; }
+  h2 { break-after: avoid; }
 }
