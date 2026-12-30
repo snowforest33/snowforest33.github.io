@@ -49,6 +49,12 @@ lines with this list, then add one `<li>` for each project:
 </a>
 ```
 
+## After changing styles or scripts
+
+Browsers keep old copies of `styles.css`, `kanji.css` and `script.js`. After you
+change one, raise the number after it (`?v=3` to `?v=4`) in `index.html` and
+`404.html`.
+
 ## Look at it on your computer
 
 Double-click `index.html`. It opens in your browser.

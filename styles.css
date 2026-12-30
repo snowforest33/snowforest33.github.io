@@ -68,11 +68,25 @@ a:hover, button:hover { opacity: 0.65; }
 
 .nav { display: flex; flex-wrap: wrap; column-gap: 28px; }
 
+/*
+  Both languages sit on top of each other and only one is visible. Each menu
+  item is then as wide as its longer word, so nothing moves when the language
+  changes.
+*/
 .nav a {
-  display: flex;
-  align-items: center;
+  display: grid;
+  align-content: center;
+  justify-items: start;
   min-height: 44px;
   text-decoration: none;
+}
+
+.nav a > span { grid-area: 1 / 1; }
+
+html[lang="en"] body .nav [lang="ru"],
+html[lang="ru"] body .nav [lang="en"] {
+  display: block;
+  visibility: hidden;
 }
 
 .controls { display: flex; align-items: center; gap: 4px; }
@@ -92,8 +106,10 @@ button {
 .lang-button[aria-pressed="true"] { color: var(--text); }
 
 .theme-button {
+  /* Wide enough for every label, so its neighbors stay in place. */
+  min-width: 6.5rem;
   margin-left: 12px;
-  padding: 0 18px;
+  padding: 0 8px;
   border: 1px solid var(--line);
 }
 
@@ -122,7 +138,7 @@ h1 {
   letter-spacing: -0.02em;
 }
 
-h2 {
+h2, .section-name {
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 500;
@@ -156,13 +172,13 @@ h2 {
 /* A button that cannot be used yet, with a note on hover, focus or tap. */
 .unavailable {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 16px;
   margin-top: 40px;
 }
 
 .unavailable .button {
+  flex-shrink: 0;
   margin-top: 0;
   border: 0;
   background: var(--line);
@@ -197,4 +213,9 @@ h2 {
   .nav { column-gap: 20px; }
   .row { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .content { grid-column: 1; }
+}
+
+/* Very narrow phones: no room beside the button, so the note goes below it. */
+@media (max-width: 420px) {
+  .unavailable { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
