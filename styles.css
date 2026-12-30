@@ -197,6 +197,22 @@ h2, .section-name {
 .unavailable .button:hover + .tooltip,
 .unavailable .button:focus + .tooltip { visibility: visible; }
 
+/* The numbered list in "How I work". */
+.steps { margin: 0; padding-left: 1.25rem; }
+.steps li + li { margin-top: 12px; }
+.steps li::marker { color: var(--muted); }
+
+/*
+  Space between paragraphs. Each language is matched only with itself, so the
+  hidden language never adds space.
+*/
+.content p[lang="en"] ~ p[lang="en"]:not(.intro),
+.content p[lang="ru"] ~ p[lang="ru"]:not(.intro) { margin-top: 16px; }
+.entries p[lang] { margin-top: 12px; }
+.content p ~ .links { margin-top: 16px; }
+
+.nowrap { white-space: nowrap; }
+
 .links a {
   display: inline-flex;
   align-items: center;
