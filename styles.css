@@ -153,6 +153,34 @@ h2 {
 .entries li + li { margin-top: 32px; }
 .label { color: var(--muted); font-size: 0.875rem; }
 
+/* A button that cannot be used yet, with a note on hover, focus or tap. */
+.unavailable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 40px;
+}
+
+.unavailable .button {
+  margin-top: 0;
+  border: 0;
+  background: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.unavailable .button:hover { opacity: 1; }
+
+.tooltip {
+  visibility: hidden;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.unavailable .button:hover + .tooltip,
+.unavailable .button:focus + .tooltip { visibility: visible; }
+
 .links a {
   display: inline-flex;
   align-items: center;

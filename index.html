@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="kanji.css">
   <!-- Loaded here on purpose: it sets the language and theme before the page is drawn. -->
   <script src="script.js"></script>
 </head>
@@ -51,12 +52,17 @@
         <p class="intro" lang="en">I am a Business Analyst and a Project Manager at an outsourcing company with 2+ years of experience managing software projects and working on scope and requirements. I have worked on more than 5 successful commercial projects in HealthTech, AI and other software domains.</p>
         <p class="intro" lang="ru">Я бизнес-аналитик и проектный менеджер в аутсорсинговой компании. У меня 2+ года опыта управления IT-проектами, работы со скоупом и требованиями. За плечами более 5 успешных коммерческих проектов в HealthTech, ИИ и других областях разработки ПО.</p>
 
-        <!-- RESUME BUTTON. To switch it on: put resume.pdf next to this file, then delete this line and the "END" line.
-        <a class="button" href="resume.pdf" download>
-          <span lang="en">Download resume</span>
-          <span lang="ru">Скачать резюме</span>
-        </a>
-        END -->
+        <!-- RESUME BUTTON. Not available yet. See README.md to switch it on. -->
+        <div class="unavailable">
+          <button type="button" class="button" aria-disabled="true" aria-describedby="resume-note" tabindex="0">
+            <span lang="en">Download resume</span>
+            <span lang="ru">Скачать резюме</span>
+          </button>
+          <p id="resume-note" role="tooltip" class="tooltip">
+            <span lang="en">Not available yet, will be added soon.</span>
+            <span lang="ru">Пока недоступно, скоро добавлю.</span>
+          </p>
+        </div>
       </div>
     </section>
 

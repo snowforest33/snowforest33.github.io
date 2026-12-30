@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript: no frameworks and nothing to build.
 | `404.html` | The "page not found" page. Its menu is a copy of the one in `index.html` |
 | `preview.png` | The picture shown when the link is shared |
 | `styles.css` | Colors, fonts, layout |
+| `kanji.css` | The Japanese character beside each section |
 | `script.js` | Language and theme buttons |
 | `fonts/` | The Inter font and its license |
 
@@ -39,7 +40,14 @@ lines with this list, then add one `<li>` for each project:
 1. Put your file next to `index.html` and name it `resume.pdf`.
    This repository is public, so leave out anything private.
 2. In `index.html`, find `RESUME BUTTON`.
-3. Delete that line and the `END -->` line below it.
+3. Replace that comment and the whole `<div class="unavailable">` block with:
+
+```html
+<a class="button" href="resume.pdf" download>
+  <span lang="en">Download resume</span>
+  <span lang="ru">Скачать резюме</span>
+</a>
+```
 
 ## Look at it on your computer
 
