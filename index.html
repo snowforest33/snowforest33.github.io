@@ -30,12 +30,14 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="kanji.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="kanji.css?v=7">
   <!-- Loaded here on purpose: it sets the language and theme before the page is drawn. -->
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержимому</span></a>
+
   <!--
     HOW TO EDIT TEXT
     Every piece of text is written twice, side by side:
@@ -57,7 +59,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="content" tabindex="-1">
     <section id="home" class="row hero">
       <p class="section-name"><span lang="en">Home</span><span lang="ru">Главная</span></p>
       <div class="content">
